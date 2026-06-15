@@ -1,0 +1,14 @@
+{
+  "name": "いけばな・華道 教養クイズ",
+  "short_name": "華道クイズ",
+  "description": "いけばな・華道の一般教養クイズ（花材・読み方・水揚げ・歴史・銘・美術史）",
+  "start_url": "/ikebana-app/index.html",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#9b2d3a",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>華道クイズ アイコン生成</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f6f1e7;color:#3a2e2a;">
+<h2 style="color:#9b2d3a;">いけばな・華道クイズ アイコン生成</h2>
+<canvas id="c192" width="192" height="192" style="border:1px solid #d8cdb8;margin:8px;"></canvas>
+<canvas id="c512" width="512" height="512" style="border:1px solid #d8cdb8;margin:8px;width:128px;height:128px;"></canvas>
+<br>
+<button onclick="dl('c192','icon-192.png')" style="margin:6px;padding:8px 16px;background:#9b2d3a;color:#fff;border:none;cursor:pointer;font-weight:700;">icon-192.png をダウンロード</button>
+<button onclick="dl('c512','icon-512.png')" style="margin:6px;padding:8px 16px;background:#9b2d3a;color:#fff;border:none;cursor:pointer;font-weight:700;">icon-512.png をダウンロード</button>
+<script>
+function draw(id){
+  const c=document.getElementById(id); const s=c.width; const ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,s,s); g.addColorStop(0,'#f6f1e7'); g.addColorStop(1,'#ece2cf');
+  const r=s*0.18; ctx.beginPath();
+  ctx.moveTo(r,0);ctx.lineTo(s-r,0);ctx.quadraticCurveTo(s,0,s,r);ctx.lineTo(s,s-r);ctx.quadraticCurveTo(s,s,s-r,s);ctx.lineTo(r,s);ctx.quadraticCurveTo(0,s,0,s-r);ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();ctx.clip();
+  ctx.fillStyle=g; ctx.fillRect(0,0,s,s);
+  // 茎
+  ctx.strokeStyle='#5a7d3a'; ctx.lineWidth=s*0.03; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(s*0.5,s*0.82); ctx.lineTo(s*0.5,s*0.42); ctx.stroke();
+  // 葉
+  ctx.fillStyle='#7a9d4a';
+  ctx.beginPath(); ctx.ellipse(s*0.40,s*0.6,s*0.09,s*0.04,-0.6,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s*0.60,s*0.68,s*0.09,s*0.04,0.6,0,Math.PI*2); ctx.fill();
+  // 花（椿風）
+  ctx.fillStyle='#9b2d3a';
+  for(let i=0;i<5;i++){
+    const a=i/5*Math.PI*2 - Math.PI/2;
+    ctx.beginPath(); ctx.ellipse(s*0.5+Math.cos(a)*s*0.1, s*0.34+Math.sin(a)*s*0.1, s*0.085, s*0.06, a, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle='#e8b84b';
+  ctx.beginPath(); ctx.arc(s*0.5,s*0.34,s*0.05,0,Math.PI*2); ctx.fill();
+}
+function dl(id,name){ const c=document.getElementById(id); const a=document.createElement('a'); a.download=name; a.href=c.toDataURL('image/png'); a.click(); }
+draw('c192'); draw('c512');
+</script>
+</body>
+</html>
